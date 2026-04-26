@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairLoan Analyzer — AI Bias Detection & Fairness Auditing</title>
+    <meta name="description" content="Detect, measure, and fix hidden biases in your ML models with automated fairness auditing and mitigation strategies.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">⚖️</div>
+            <span class="logo-text">FairLoan<span class="logo-accent">Analyzer</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home" id="nav-home">Home</a>
+            <a href="#" class="nav-link" data-page="upload" id="nav-upload">Upload</a>
+            <a href="#" class="nav-link" data-page="audit" id="nav-audit">Bias Audit</a>
+            <a href="#" class="nav-link" data-page="mitigation" id="nav-mitigation">Mitigation</a>
+            <a href="#" class="nav-link" data-page="report" id="nav-report">Report</a>
+        </div>
+        <div class="nav-pipeline">
+            <div class="pipeline-step completed" id="step-upload">1</div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step" id="step-audit">2</div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step" id="step-mitigation">3</div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step" id="step-report">4</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- HOME PAGE -->
+        <section class="page active" id="page-home">
+            <div class="hero">
+                <div class="hero-bg-orbs">
+                    <div class="orb orb-1"></div>
+                    <div class="orb orb-2"></div>
+                    <div class="orb orb-3"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge">🔬 AI Fairness Platform</div>
+                    <h1 class="hero-title">Detect & Fix <span class="gradient-text">Hidden Bias</span> in Your ML Models</h1>
+                    <p class="hero-subtitle">Upload your data, run automated fairness audits, apply mitigation strategies, and generate compliance-ready reports — all in one platform.</p>
+                    <button class="btn-primary btn-glow" id="btn-get-started" onclick="navigateTo('upload')">
+                        <span>Get Started</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <div class="hero-pipeline-visual">
+                    <div class="pipeline-card" style="--delay: 0.1s">
+                        <div class="pipeline-card-icon">📤</div>
+                        <h3>Upload Data</h3>
+                        <p>CSV datasets or connect your API</p>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-card" style="--delay: 0.3s">
+                        <div class="pipeline-card-icon">🔍</div>
+                        <h3>Bias Audit</h3>
+                        <p>Automated fairness metrics & scoring</p>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-card" style="--delay: 0.5s">
+                        <div class="pipeline-card-icon">🔧</div>
+                        <h3>Mitigate</h3>
+                        <p>Pre, In & Post-processing fixes</p>
+                    </div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-card" style="--delay: 0.7s">
+                        <div class="pipeline-card-icon">📊</div>
+                        <h3>Report</h3>
+                        <p>Exportable fairness reports</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2 class="section-title">Key Capabilities</h2>
+                <div class="features-grid">
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Disparate Impact Analysis</h3>
+                        <p>Measure if your model approves one group at significantly lower rates than another. Get clear traffic-light severity indicators.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Equalized Odds</h3>
+                        <p>Check if your model makes errors equally across groups — ensuring qualified candidates aren't falsely rejected based on demographics.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Automated Mitigation</h3>
+                        <p>Three strategies to fix bias: Reweighing data, constrained learning, and threshold optimization. One-click application.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Proxy Detection</h3>
+                        <p>Automatically detect when seemingly neutral variables like zip code act as proxies for protected attributes.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">📋</div>
+                        <h3>Compliance Reports</h3>
+                        <p>Generate exportable fairness reports with before/after comparisons ready for regulatory review.</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Smart Recommendations</h3>
+                        <p>The platform analyzes your audit results and recommends the best mitigation strategy for your specific bias profile.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPLOAD PAGE -->
+        <section class="page" id="page-upload">
+            <div class="page-header">
+                <h1 class="page-title">📤 Data Upload & Profiling</h1>
+                <p class="page-desc">Upload your dataset or use our built-in demo to explore fairness analysis</p>
+            </div>
+
+            <div class="upload-section">
+                <div class="upload-zone glass-card" id="upload-zone">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <h3>Drag & Drop your CSV file here</h3>
+                    <p>or click to browse files</p>
+                    <input type="file" id="file-input" accept=".csv" hidden>
+                </div>
+                <div class="upload-divider">
+                    <span>OR</span>
+                </div>
+                <button class="btn-secondary" id="btn-load-demo" onclick="loadDemoDataset()">
+                    <span>📁</span> Use Demo Dataset (Adult Census Income)
+                </button>
+            </div>
+
+            <!-- Dataset Info -->
+            <div class="dataset-info glass-card hidden" id="dataset-info">
+                <h2>Dataset Overview</h2>
+                <div class="info-grid" id="info-grid"></div>
+                <div class="protected-attrs" id="protected-attrs"></div>
+            </div>
+
+            <!-- Data Preview -->
+            <div class="data-preview glass-card hidden" id="data-preview">
+                <h2>Data Preview</h2>
+                <div class="table-container" id="table-container"></div>
+            </div>
+
+            <!-- EDA Charts -->
+            <div class="eda-section hidden" id="eda-section">
+                <h2 class="section-title">Exploratory Data Analysis</h2>
+                <div class="charts-grid" id="eda-charts"></div>
+            </div>
+
+            <div class="page-actions hidden" id="upload-actions">
+                <button class="btn-primary btn-glow" onclick="navigateTo('audit')">
+                    <span>Proceed to Bias Audit</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- AUDIT PAGE -->
+        <section class="page" id="page-audit">
+            <div class="page-header">
+                <h1 class="page-title">🔍 Bias Audit</h1>
+                <p class="page-desc">Configure and run a fairness analysis on your dataset</p>
+            </div>
+
+            <div class="audit-config glass-card" id="audit-config">
+                <h2>Audit Configuration</h2>
+                <div class="config-grid">
+                    <div class="config-field">
+                        <label for="select-target">Target Variable (Outcome)</label>
+                        <select id="select-target" class="select-input"></select>
+                        <small>The column your model predicts (e.g., "income", "loan_approved")</small>
+                    </div>
+                    <div class="config-field">
+                        <label for="select-protected">Protected Attribute</label>
+                        <select id="select-protected" class="select-input"></select>
+                        <small>The demographic column to audit for bias (e.g., "sex", "race")</small>
+                    </div>
+                    <div class="config-field">
+                        <label for="select-privileged">Privileged Group</label>
+                        <select id="select-privileged" class="select-input"></select>
+                        <small>The reference group (e.g., "Male", "White")</small>
+                    </div>
+                </div>
+                <button class="btn-primary btn-glow" id="btn-run-audit" onclick="runAudit()">
+                    <span>⚡ Run Bias Audit</span>
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading-section hidden" id="audit-loading">
+                <div class="loading-spinner"></div>
+                <p>Training model & computing fairness metrics...</p>
+            </div>
+
+            <!-- Audit Results -->
+            <div class="audit-results hidden" id="audit-results">
+                <h2 class="section-title">Audit Results</h2>
+                
+                <!-- Summary Banner -->
+                <div class="summary-banner glass-card" id="audit-summary-banner"></div>
+
+                <!-- Traffic Light Cards -->
+                <div class="metrics-grid" id="metrics-grid"></div>
+
+                <!-- Group Selection Rates Chart -->
+                <div class="chart-container glass-card">
+                    <h3>Selection Rate by Group</h3>
+                    <canvas id="chart-selection-rates"></canvas>
+                </div>
+
+                <!-- Group Metrics Table -->
+                <div class="group-metrics-table glass-card" id="group-metrics-table"></div>
+
+                <div class="page-actions">
+                    <button class="btn-primary btn-glow" onclick="navigateTo('mitigation')">
+                        <span>Proceed to Mitigation</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MITIGATION PAGE -->
+        <section class="page" id="page-mitigation">
+            <div class="page-header">
+                <h1 class="page-title">🔧 Bias Mitigation</h1>
+                <p class="page-desc">Apply automated strategies to reduce bias in your model</p>
+            </div>
+
+            <!-- Strategy Selection -->
+            <div class="strategies-grid" id="strategies-grid">
+                <div class="strategy-card glass-card" data-strategy="reweighing" onclick="selectStrategy('reweighing')">
+                    <div class="strategy-badge">Pre-processing</div>
+                    <h3>🔄 Reweighing</h3>
+                    <p>Adjusts sample weights to equalize outcome rates across groups before training.</p>
+                    <div class="strategy-tag">Best for: Data imbalance</div>
+                </div>
+                <div class="strategy-card glass-card" data-strategy="constrained" onclick="selectStrategy('constrained')">
+                    <div class="strategy-badge badge-yellow">In-processing</div>
+                    <h3>🎯 Constrained Learning</h3>
+                    <p>Adds fairness constraints during model training using Exponentiated Gradient.</p>
+                    <div class="strategy-tag">Best for: Equal opportunity issues</div>
+                </div>
+                <div class="strategy-card glass-card" data-strategy="threshold" onclick="selectStrategy('threshold')">
+                    <div class="strategy-badge badge-purple">Post-processing</div>
+                    <h3>📐 Threshold Optimizer</h3>
+                    <p>Adjusts decision thresholds per group after training. Least invasive approach.</p>
+                    <div class="strategy-tag">Best for: Quick fixes on existing models</div>
+                </div>
+            </div>
+
+            <!-- Recommendation -->
+            <div class="recommendation-banner glass-card hidden" id="recommendation-banner"></div>
+
+            <div class="mitigation-actions">
+                <button class="btn-primary btn-glow" id="btn-apply-mitigation" onclick="applyMitigation()" disabled>
+                    <span>🚀 Apply Mitigation</span>
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading-section hidden" id="mitigation-loading">
+                <div class="loading-spinner"></div>
+                <p>Applying mitigation strategy...</p>
+            </div>
+
+            <!-- Before/After Comparison -->
+            <div class="comparison-section hidden" id="comparison-section">
+                <h2 class="section-title">Before vs. After Mitigation</h2>
+                
+                <div class="comparison-header glass-card" id="comparison-header"></div>
+
+                <!-- Side-by-Side Metrics -->
+                <div class="comparison-grid" id="comparison-grid"></div>
+
+                <!-- Accuracy-Fairness Tradeoff Chart -->
+                <div class="chart-container glass-card">
+                    <h3>Accuracy vs. Fairness Tradeoff</h3>
+                    <canvas id="chart-tradeoff"></canvas>
+                </div>
+
+                <div class="page-actions">
+                    <button class="btn-primary btn-glow" onclick="navigateTo('report')">
+                        <span>View Full Report</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT PAGE -->
+        <section class="page" id="page-report">
+            <div class="page-header">
+                <h1 class="page-title">📊 Fairness Report</h1>
+                <p class="page-desc">Complete audit summary with recommendations</p>
+            </div>
+
+            <div class="report-container" id="report-container">
+                <div class="report-header glass-card" id="report-header"></div>
+                <div class="report-section glass-card" id="report-dataset"></div>
+                <div class="report-section glass-card" id="report-audit"></div>
+                <div class="report-section glass-card" id="report-mitigation-summary"></div>
+                <div class="report-section glass-card" id="report-recommendations"></div>
+            </div>
+
+            <div class="page-actions">
+                <button class="btn-secondary" onclick="printReport()">
+                    <span>🖨️ Print / Download PDF</span>
+                </button>
+                <button class="btn-primary" onclick="navigateTo('home')">
+                    <span>Start New Analysis</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>FairLoan Analyzer — AI Bias Detection & Fairness Auditing Platform</p>
+        <p class="footer-sub">Built with Fairlearn · Scikit-learn · FastAPI</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
